@@ -1,611 +1,914 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Collapse — Calm the Noise. Reclaim Your Attention.</title>
   <meta name="description" content="Collapse breaks mindless scrolling with a progressive 10-minute translucent mist overlay up to 70% opacity. 100% local-first digital wellbeing for Android." />
+  <meta name="theme-color" content="#0b1010" />
+
+  <!-- Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090d0d',
+            surface: '#101717',
+            mint: {
+              DEFAULT: '#7ecdb7',
+              light: '#a7e3d2',
+              dark: '#4fa38c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
     :root {
-      --bg-top: #263636;
-      --bg-bottom: #141d1d;
-      --card-bg: rgba(16, 20, 20, 0.72);
-      --card-border: rgba(255, 255, 255, 0.10);
-      --highlight-bg: rgba(126, 205, 183, 0.08);
-      --highlight-border: rgba(126, 205, 183, 0.28);
-      --text-primary: #f4f7f7;
-      --text-secondary: #b6c2c2;
-      --text-muted: #7f9090;
+      --bg-base: #090d0d;
       --accent: #7ecdb7;
-      --btn-bg: rgba(126, 205, 183, 0.15);
-      --btn-border: rgba(126, 205, 183, 0.38);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      background-attachment: fixed;
-      color: var(--text-primary);
-      line-height: 1.65;
-      padding: 24px 16px 64px;
+      background-color: var(--bg-base);
+      color: #f3f6f6;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-
-    /* Top Nav */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      margin-bottom: 24px;
-      background: rgba(16, 20, 20, 0.55);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .nav-brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 20px 16px 36px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--highlight-bg);
-      border: 1px solid var(--highlight-border);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: 3rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 14px;
-    }
-
-    .tagline {
-      font-size: 1.2rem;
-      color: var(--text-secondary);
-      max-width: 620px;
-      margin: 0 auto 28px;
-      font-weight: 400;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-border);
-      border-radius: 14px;
-      color: var(--text-primary);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.94rem;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .btn:hover {
-      background: rgba(126, 205, 183, 0.24);
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--card-border);
-      color: var(--text-secondary);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-primary);
-    }
-
-    /* Live Mist Simulation Demo */
-    .demo-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .demo-copy {
-      flex: 1 1 320px;
-    }
-
-    .phone-frame {
-      flex: 0 0 240px;
-      height: 360px;
-      margin: 0 auto;
-      background: #0e1313;
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      border-radius: 30px;
-      padding: 12px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .phone-notch {
-      width: 72px;
-      height: 14px;
-      background: #080b0b;
-      border-radius: 999px;
-      margin: 0 auto 10px;
-      position: relative;
-      z-index: 4;
-    }
-
-    .feed-stream {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      animation: feedScroll 8s ease-in-out infinite;
-    }
-
-    .feed-card {
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 10px;
-    }
-
-    .feed-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .feed-avatar {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: rgba(126, 205, 183, 0.45);
-    }
-
-    .feed-line {
-      height: 7px;
-      width: 55%;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .feed-media {
-      height: 112px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #d96b43 0%, #3b7a9e 55%, #2b4c59 100%);
-    }
-
-    .feed-media.alt {
-      background: linear-gradient(135deg, #5e8c6a 0%, #c98a4b 60%, #394856 100%);
-    }
-
-    .mist-overlay {
-      position: absolute;
+    /* Ambient Background Mesh */
+    .ambient-bg {
+      position: fixed;
       inset: 0;
-      background: rgba(255, 255, 255, 0.70);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      z-index: 3;
-      animation: mistCycle 8s ease-in-out infinite;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(126, 205, 183, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(56, 130, 118, 0.09) 0%, transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(126, 205, 183, 0.06) 0%, transparent 50%),
+        linear-gradient(180deg, #0b1111 0%, #070a0a 100%);
     }
 
-    .mist-pill {
-      background: rgba(20, 29, 29, 0.85);
-      color: #f4f7f7;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 7px 14px;
+    /* Glass Card Styling */
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(126, 205, 183, 0.28);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.025) 100%);
+    }
+
+    /* Abstract Feed Infinite Scroll */
+    @keyframes verticalFeed {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .animate-feed {
+      animation: verticalFeed 14s linear infinite;
+    }
+
+    .animate-feed.paused {
+      animation-play-state: paused;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].mist-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
       border-radius: 999px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+      cursor: pointer;
     }
 
-    @keyframes mistCycle {
-      0%, 20% { opacity: 0; }
-      65%, 85% { opacity: 1; }
-      100% { opacity: 0; }
+    input[type="range"].mist-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #7ecdb7;
+      border: 3px solid #0b1111;
+      box-shadow: 0 0 12px rgba(126, 205, 183, 0.65);
+      cursor: pointer;
+      transition: transform 0.15s ease;
     }
 
-    @keyframes feedScroll {
-      0%, 15% { transform: translateY(0); }
-      55%, 85% { transform: translateY(-75px); }
-      100% { transform: translateY(0); }
+    input[type="range"].mist-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
     }
 
-    /* Sections & Cards */
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 32px 28px;
-      margin-bottom: 24px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    h2 {
-      font-size: 1.35rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 14px;
-      letter-spacing: -0.015em;
-    }
-
-    h3 {
-      font-size: 1.04rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    p {
-      color: var(--text-secondary);
-      font-size: 0.97rem;
-      margin-bottom: 14px;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88em;
-      color: var(--accent);
-      background: rgba(126, 205, 183, 0.10);
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
-    /* Grids */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .step-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 16px;
-      padding: 20px 18px;
-    }
-
-    .step-num {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .step-box p {
-      font-size: 0.91rem;
-      line-height: 1.55;
-    }
-
-    .lang-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .lang-pill {
-      font-size: 0.82rem;
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-
-    /* Dopamine callout */
-    .dopamine-list {
-      list-style: none;
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .dopamine-list li {
-      background: var(--highlight-bg);
-      border: 1px solid var(--highlight-border);
-      border-radius: 14px;
-      padding: 15px 18px;
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
-
-    .legal-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(126, 205, 183, 0.35);
-    }
-
-    footer a:hover {
-      opacity: 0.8;
-    }
-
-    @media (max-width: 720px) {
-      h1 {
-        font-size: 2.3rem;
-      }
-      .tagline {
-        font-size: 1.06rem;
-      }
-      .grid-3, .grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .card {
-        padding: 24px 20px;
-      }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
-<body>
-  <main class="container">
-    <nav class="topbar">
-      <a class="nav-brand" href="#">Collapse</a>
-      <div class="nav-links">
-        <a href="#how-it-works">How It Works</a>
-        <a href="#features">Features</a>
-        <a href="#dopamine">Dopamine</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
+<body class="font-sans selection:bg-mint/30 selection:text-white">
+  <div class="ambient-bg"></div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="sticky top-4 z-50 px-4">
+    <nav class="max-w-5xl mx-auto glass-card rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <!-- Custom Minimalist Collapse Emblem -->
+        <div class="w-8 h-8 rounded-xl bg-mint/15 border border-mint/30 flex items-center justify-center shadow-inner group-hover:bg-mint/25 transition">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="5" stroke="#7ecdb7" stroke-width="2" />
+            <path d="M4 13.5C7.5 11.5 11 15 14.5 13C16.8 11.7 18.5 12 20 12.8V15C20 17.7614 17.7614 20 15 20H9C6.23858 20 4 17.7614 4 15V13.5Z" fill="#7ecdb7" fill-opacity="0.45" />
+          </svg>
+        </div>
+        <span class="font-display font-bold text-lg tracking-tight text-white">Collapse</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-7 text-sm text-zinc-300">
+        <a href="#how-it-works" data-i18n="nav_how" class="hover:text-mint transition">How It Works</a>
+        <a href="#features" data-i18n="nav_features" class="hover:text-mint transition">Features</a>
+        <a href="#dopamine" data-i18n="nav_dopamine" class="hover:text-mint transition">Dopamine</a>
+        <a href="#privacy" data-i18n="nav_privacy" class="hover:text-mint transition">Privacy</a>
+        <a href="#faq" data-i18n="nav_faq" class="hover:text-mint transition">FAQ</a>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <!-- Language Toggle EN / PT -->
+        <button id="langToggle" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 transition cursor-pointer" title="Switch language">
+          EN / PT
+        </button>
+        <a href="privacy.html" data-i18n="nav_legal" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-mint/15 hover:bg-mint/25 border border-mint/30 text-mint-light transition">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Privacy</span>
+        </a>
       </div>
     </nav>
+  </header>
 
-    <section class="hero">
-      <div class="badge">100% Local-First &bull; Zero Ads &bull; 6 Languages</div>
-      <h1>Collapse</h1>
-      <p class="tagline">
-        Break out of mindless scrolling without harsh app lockouts. Gentle visual friction that helps you step away naturally.
-      </p>
-      <div class="hero-actions">
-        <a class="btn" href="#how-it-works">How It Works</a>
-        <a class="btn btn-ghost" href="#dopamine">Why Visual Friction Works</a>
-      </div>
-    </section>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-24 space-y-24">
 
-    <section class="card" id="how-it-works">
-      <div class="demo-wrapper">
-        <div class="demo-copy">
-          <h2>How Collapse Works</h2>
-          <p>
-            Traditional app blockers lock you out abruptly. That sudden wall triggers frustration—leading most people to tap <em>"Ignore Limit"</em> and keep scrolling.
-          </p>
-          <p>
-            Collapse replaces sudden lockouts with <strong>gradual sensory de-escalation</strong>. Over <strong>10 minutes</strong> of active use in a selected app, a soft translucent white mist builds smoothly up to <strong>70% maximum opacity</strong>—softening bright visuals without ever locking you out of your phone.
-          </p>
-          <p>
-            You stay in full control: pause or resume protection anytime with a single button, and whenever you lock your screen, the timer automatically pauses.
-          </p>
-        </div>
+    <!-- HERO + INTERACTIVE SIMULATOR -->
+    <section id="how-it-works" class="pt-4">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
 
-        <div class="phone-frame" aria-label="Visual demonstration of the Collapse mist filter">
-          <div class="phone-notch"></div>
-          <div class="feed-stream">
-            <div class="feed-card">
-              <div class="feed-header">
-                <div class="feed-avatar"></div>
-                <div class="feed-line"></div>
-              </div>
-              <div class="feed-media"></div>
+        <!-- Hero Copy (7 cols) -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mint/10 border border-mint/25 text-mint text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-mint animate-pulse"></span>
+            <span data-i18n="hero_badge">100% Local-First &bull; Zero Ads &bull; Android</span>
+          </div>
+
+          <h1 data-i18n="hero_title" class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white leading-[1.08]">
+            Calm the noise.<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-mint">Reclaim your attention.</span>
+          </h1>
+
+          <p data-i18n="hero_desc" class="text-base sm:text-lg text-zinc-300/90 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Harsh app blockers trigger frustration and force you to tap <em>"Ignore Limit"</em>. Collapse uses gradual sensory de-escalation: over <strong>10 minutes</strong>, a soft white mist rises up to <strong>70% opacity</strong>, gently removing the pull of endless feeds without locking you out.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+            <a href="#features" data-i18n="hero_cta_primary" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-mint text-obsidian font-semibold text-sm hover:bg-mint-light transition shadow-lg shadow-mint/15">
+              <span>Explore Features</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#dopamine" data-i18n="hero_cta_secondary" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-medium text-sm transition">
+              <span>Why Visual Friction Works</span>
+            </a>
+          </div>
+
+          <!-- Key Trust Pills -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-md mx-auto lg:mx-0">
+            <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3 text-center lg:text-left">
+              <div class="font-display font-bold text-white text-lg">10 min</div>
+              <div data-i18n="stat_curve" class="text-xs text-zinc-400">Gradual mist curve</div>
             </div>
-            <div class="feed-card">
-              <div class="feed-header">
-                <div class="feed-avatar"></div>
-                <div class="feed-line"></div>
-              </div>
-              <div class="feed-media alt"></div>
+            <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3 text-center lg:text-left">
+              <div class="font-display font-bold text-mint text-lg">70% max</div>
+              <div data-i18n="stat_opacity" class="text-xs text-zinc-400">Soft visual veil</div>
+            </div>
+            <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3 text-center lg:text-left">
+              <div class="font-display font-bold text-white text-lg">0 bytes</div>
+              <div data-i18n="stat_data" class="text-xs text-zinc-400">Sent to servers</div>
             </div>
           </div>
-          <div class="mist-overlay">
-            <span class="mist-pill">10 min &bull; 70% Mist</span>
+        </div>
+
+        <!-- Interactive Simulator Column (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-5 sm:p-6 max-w-sm mx-auto">
+            <div class="flex items-center justify-between mb-4">
+              <span data-i18n="sim_label" class="text-xs font-semibold uppercase tracking-wider text-mint">Interactive Preview</span>
+              <span id="simStatusBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-mint/15 text-mint border border-mint/25">Active</span>
+            </div>
+
+            <!-- Phone Mockup -->
+            <div class="relative w-[240px] h-[390px] mx-auto rounded-[34px] bg-[#070a0a] border-[3px] border-zinc-700/80 shadow-2xl overflow-hidden select-none">
+              <!-- Dynamic Island / Notch -->
+              <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-30 flex items-center justify-end px-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-zinc-800"></span>
+              </div>
+
+              <!-- Simulated App Top Bar -->
+              <div class="relative z-10 pt-8 pb-2.5 px-4 bg-zinc-950/90 border-b border-white/5 flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-zinc-400 tracking-wide">SOCIAL FEED</span>
+                <span id="phoneTimerPill" class="text-[11px] font-mono text-mint">00:00 / 10:00</span>
+              </div>
+
+              <!-- Abstract Endless Feed Stream -->
+              <div id="feedStream" class="animate-feed px-3 pt-3 space-y-3">
+                <!-- Card 1 -->
+                <div class="rounded-2xl bg-zinc-900/90 border border-white/5 p-2.5 space-y-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 to-rose-500"></div>
+                    <div class="space-y-1 flex-1">
+                      <div class="h-2 w-20 bg-zinc-700 rounded"></div>
+                      <div class="h-1.5 w-12 bg-zinc-800 rounded"></div>
+                    </div>
+                  </div>
+                  <div class="h-28 rounded-xl bg-gradient-to-br from-rose-500/80 via-amber-500/70 to-indigo-600/80 flex items-end p-2.5">
+                    <div class="h-2 w-28 bg-white/70 rounded"></div>
+                  </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="rounded-2xl bg-zinc-900/90 border border-white/5 p-2.5 space-y-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500"></div>
+                    <div class="space-y-1 flex-1">
+                      <div class="h-2 w-24 bg-zinc-700 rounded"></div>
+                      <div class="h-1.5 w-14 bg-zinc-800 rounded"></div>
+                    </div>
+                  </div>
+                  <div class="h-28 rounded-xl bg-gradient-to-br from-emerald-500/80 via-teal-600/70 to-sky-700/80 flex items-end p-2.5">
+                    <div class="h-2 w-24 bg-white/70 rounded"></div>
+                  </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="rounded-2xl bg-zinc-900/90 border border-white/5 p-2.5 space-y-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-violet-500 to-fuchsia-500"></div>
+                    <div class="space-y-1 flex-1">
+                      <div class="h-2 w-16 bg-zinc-700 rounded"></div>
+                      <div class="h-1.5 w-10 bg-zinc-800 rounded"></div>
+                    </div>
+                  </div>
+                  <div class="h-28 rounded-xl bg-gradient-to-br from-violet-600/80 via-fuchsia-500/70 to-orange-500/80 flex items-end p-2.5">
+                    <div class="h-2 w-32 bg-white/70 rounded"></div>
+                  </div>
+                </div>
+
+                <!-- Duplicate Cards for Seamless Loop -->
+                <div class="rounded-2xl bg-zinc-900/90 border border-white/5 p-2.5 space-y-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 to-rose-500"></div>
+                    <div class="space-y-1 flex-1">
+                      <div class="h-2 w-20 bg-zinc-700 rounded"></div>
+                      <div class="h-1.5 w-12 bg-zinc-800 rounded"></div>
+                    </div>
+                  </div>
+                  <div class="h-28 rounded-xl bg-gradient-to-br from-rose-500/80 via-amber-500/70 to-indigo-600/80 flex items-end p-2.5">
+                    <div class="h-2 w-28 bg-white/70 rounded"></div>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-zinc-900/90 border border-white/5 p-2.5 space-y-2">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500"></div>
+                    <div class="space-y-1 flex-1">
+                      <div class="h-2 w-24 bg-zinc-700 rounded"></div>
+                      <div class="h-1.5 w-14 bg-zinc-800 rounded"></div>
+                    </div>
+                  </div>
+                  <div class="h-28 rounded-xl bg-gradient-to-br from-emerald-500/80 via-teal-600/70 to-sky-700/80 flex items-end p-2.5">
+                    <div class="h-2 w-24 bg-white/70 rounded"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Collapse Progressive White Mist Overlay -->
+              <div id="mistLayer" class="absolute inset-0 z-20 pointer-events-none flex flex-col items-center justify-center p-4 text-center transition-opacity duration-150" style="background-color: rgba(255, 255, 255, 0); backdrop-filter: blur(0px);">
+                <div id="mistCallout" class="opacity-0 transition-opacity duration-300 px-3.5 py-2 rounded-full bg-obsidian/85 text-white text-xs font-medium shadow-lg border border-white/10">
+                  Time to breathe &bull; 70% mist
+                </div>
+              </div>
+
+              <!-- Screen Locked Overlay -->
+              <div id="screenLockLayer" class="hidden absolute inset-0 z-30 bg-black/95 flex flex-col items-center justify-center text-center p-5">
+                <i data-lucide="lock" class="w-7 h-7 text-zinc-400 mb-2"></i>
+                <div class="text-xs font-semibold text-zinc-200">Screen Locked</div>
+                <div class="text-[11px] text-zinc-400 mt-1">Counter paused automatically</div>
+              </div>
+            </div>
+
+            <!-- Interactive Controls -->
+            <div class="mt-5 space-y-3.5">
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span data-i18n="sim_elapsed" class="text-zinc-400">Active session time</span>
+                  <span class="font-mono font-semibold text-white"><span id="simMinLabel">0.0</span> min &bull; <span id="simOpacityLabel" class="text-mint">0%</span> mist</span>
+                </div>
+                <input id="simSlider" type="range" min="0" max="100" value="0" class="mist-slider" aria-label="Simulate session progression" />
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <button id="btnAutoPlay" type="button" class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-mint/15 hover:bg-mint/25 border border-mint/30 text-mint-light text-xs font-medium transition cursor-pointer">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                  <span id="autoPlayText">Demo</span>
+                </button>
+                <button id="btnLockScreen" type="button" class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs font-medium transition cursor-pointer">
+                  <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                  <span>Lock</span>
+                </button>
+                <button id="btnMasterToggle" type="button" class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs font-medium transition cursor-pointer">
+                  <i data-lucide="power" class="w-3.5 h-3.5 text-mint"></i>
+                  <span id="masterToggleText">Filter On</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BENTO GRID: FEATURES -->
+    <section id="features" class="reveal space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span data-i18n="feat_kicker" class="text-xs font-semibold uppercase tracking-widest text-mint">Engineered for Real Habits</span>
+        <h2 data-i18n="feat_title" class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Gentle friction that respects your autonomy
+        </h2>
+        <p data-i18n="feat_sub" class="text-zinc-400 text-sm sm:text-base">
+          Every detail in Collapse is designed to keep your device fast, predictable, and completely under your command.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-6 gap-4">
+
+        <!-- Bento 1: 10-Min Mist Curve (4 cols) -->
+        <div class="md:col-span-4 glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-mint/15 border border-mint/25 flex items-center justify-center text-mint">
+              <i data-lucide="cloud-fog" class="w-5 h-5"></i>
+            </div>
+            <h3 data-i18n="b1_title" class="font-display text-xl font-bold text-white">10-Minute Progressive Mist (Up to 70%)</h3>
+            <p data-i18n="b1_desc" class="text-sm text-zinc-300/90 leading-relaxed">
+              Instead of slamming a wall in front of you, Collapse gradually builds a clean white mist over 10 minutes of active scrolling until reaching 70% opacity—softening bright colors while keeping your screen usable if you genuinely need it.
+            </p>
+          </div>
+          <!-- Visual Curve Graphic -->
+          <div class="mt-6 pt-4 border-t border-white/5">
+            <div class="flex justify-between text-[11px] font-mono text-zinc-400 mb-2">
+              <span>0 min (0%)</span>
+              <span>5 min (35%)</span>
+              <span class="text-mint font-semibold">10 min (70% Cap)</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full bg-white/5 overflow-hidden">
+              <div class="h-full w-[70%] rounded-full bg-gradient-to-r from-mint/20 via-mint/60 to-mint"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 2: Instant Master Toggle (2 cols) -->
+        <div class="md:col-span-2 glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-mint/15 border border-mint/25 flex items-center justify-center text-mint">
+              <i data-lucide="power" class="w-5 h-5"></i>
+            </div>
+            <h3 data-i18n="b2_title" class="font-display text-xl font-bold text-white">One-Tap On/Off</h3>
+            <p data-i18n="b2_desc" class="text-sm text-zinc-300/90 leading-relaxed">
+              Disable or re-enable the filter anytime with a single button on the main screen—no guilt trips, no countdown puzzles.
+            </p>
+          </div>
+          <div class="mt-6 inline-flex items-center gap-2 text-xs font-medium text-mint">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span data-i18n="b2_tag">Always in your control</span>
+          </div>
+        </div>
+
+        <!-- Bento 3: Pauses on Screen Lock (2 cols) -->
+        <div class="md:col-span-2 glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-mint/15 border border-mint/25 flex items-center justify-center text-mint">
+              <i data-lucide="smartphone" class="w-5 h-5"></i>
+            </div>
+            <h3 data-i18n="b3_title" class="font-display text-xl font-bold text-white">Pauses When Locked</h3>
+            <p data-i18n="b3_desc" class="text-sm text-zinc-300/90 leading-relaxed">
+              Locking your screen pauses the counter immediately. The mist only grows while you are actively looking at a selected app.
+            </p>
+          </div>
+          <div class="mt-6 inline-flex items-center gap-2 text-xs font-medium text-zinc-400">
+            <i data-lucide="battery-charging" class="w-4 h-4 text-mint"></i>
+            <span data-i18n="b3_tag">Zero idle battery drain</span>
+          </div>
+        </div>
+
+        <!-- Bento 4: 2-Day Smart Reminder (2 cols) -->
+        <div class="md:col-span-2 glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-mint/15 border border-mint/25 flex items-center justify-center text-mint">
+              <i data-lucide="bell-ring" class="w-5 h-5"></i>
+            </div>
+            <h3 data-i18n="b4_title" class="font-display text-xl font-bold text-white">2-Day Quiet Check</h3>
+            <p data-i18n="b4_desc" class="text-sm text-zinc-300/90 leading-relaxed">
+              Forgot you turned Collapse off, selected zero apps, or disabled permissions? A local reminder nudges you once every 2 days.
+            </p>
+          </div>
+          <div class="mt-6 inline-flex items-center gap-2 text-xs font-medium text-zinc-400">
+            <i data-lucide="wifi-off" class="w-4 h-4 text-mint"></i>
+            <span data-i18n="b4_tag">100% local notification</span>
+          </div>
+        </div>
+
+        <!-- Bento 5: Lightweight Icons + 6 Languages (2 cols) -->
+        <div class="md:col-span-2 glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-mint/15 border border-mint/25 flex items-center justify-center text-mint">
+              <i data-lucide="globe" class="w-5 h-5"></i>
+            </div>
+            <h3 data-i18n="b5_title" class="font-display text-xl font-bold text-white">Fast &amp; Multilingual</h3>
+            <p data-i18n="b5_desc" class="text-sm text-zinc-300/90 leading-relaxed">
+              Optimized lightweight app icons load your app list in milliseconds, with a built-in onboarding preview in 6 languages.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-zinc-300">EN</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-zinc-300">PT</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-zinc-300">DE</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-zinc-300">IT</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-zinc-300">ES</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-zinc-300">FR</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DOPAMINE & BEHAVIORAL SCIENCE -->
+    <section id="dopamine" class="reveal glass-card rounded-3xl p-7 sm:p-10 space-y-8">
+      <div class="max-w-2xl space-y-3">
+        <span data-i18n="dop_kicker" class="text-xs font-semibold uppercase tracking-widest text-mint">Behavioral Design</span>
+        <h2 data-i18n="dop_title" class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Why sensory de-escalation beats willpower
+        </h2>
+        <p data-i18n="dop_intro" class="text-sm sm:text-base text-zinc-300/90 leading-relaxed">
+          Endless feeds exploit <strong>variable reward loops</strong>—the same mechanism behind slot machines. Every swipe promises a novel video or headline, keeping your brain flooded with anticipatory dopamine and erasing natural stopping cues.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="rounded-2xl bg-white/[0.025] border border-white/[0.07] p-5 space-y-2.5">
+          <div class="text-xs font-mono text-rose-400 font-semibold">01 / THE LOOP</div>
+          <h3 data-i18n="dop1_title" class="font-display font-bold text-white text-base">Hyper-Stimulating Feeds</h3>
+          <p data-i18n="dop1_desc" class="text-sm text-zinc-400 leading-relaxed">
+            High-contrast colors, autoplay motion, and infinite scroll keep your visual cortex locked in autopilot long after enjoyment fades.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/[0.025] border border-white/[0.07] p-5 space-y-2.5">
+          <div class="text-xs font-mono text-amber-300 font-semibold">02 / THE FRICTION</div>
+          <h3 data-i18n="dop2_title" class="font-display font-bold text-white text-base">Why Hard Locks Fail</h3>
+          <p data-i18n="dop2_desc" class="text-sm text-zinc-400 leading-relaxed">
+            Sudden lockouts trigger psychological reactance. Most users reflexively bypass strict timers within days and uninstall the blocker.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-mint/[0.06] border border-mint/25 p-5 space-y-2.5">
+          <div class="text-xs font-mono text-mint font-semibold">03 / THE SOLUTION</div>
+          <h3 data-i18n="dop3_title" class="font-display font-bold text-white text-base">Gradual Visual Calm</h3>
+          <p data-i18n="dop3_desc" class="text-sm text-zinc-300 leading-relaxed">
+            Softening contrast up to 70% gently lowers dopamine stimulation, letting you put your phone down voluntarily with zero stress.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRICT LOCAL-FIRST PRIVACY -->
+    <section id="privacy" class="reveal glass-card rounded-3xl p-7 sm:p-10">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-mint">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+            <span data-i18n="priv_kicker">Privacy Architecture</span>
+          </div>
+          <h2 data-i18n="priv_title" class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            Your attention is not a product.
+          </h2>
+          <p data-i18n="priv_p1" class="text-sm sm:text-base text-zinc-300/90 leading-relaxed">
+            Collapse runs <strong>100% locally on your Android device</strong>. There are no user accounts, no cloud databases, and no analytics tracking which apps you open or how long you use them.
+          </p>
+          <p data-i18n="priv_p2" class="text-sm text-zinc-400 leading-relaxed">
+            Android's <code class="text-mint bg-mint/10 px-1.5 py-0.5 rounded text-xs">AccessibilityService</code> is used strictly in real time on-device to detect when a selected app enters the foreground so the 10-minute mist timer can run. Collapse never reads screen text, keystrokes, passwords, or messages.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="privacy.html" data-i18n="priv_btn1" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-mint/15 hover:bg-mint/25 border border-mint/30 text-mint-light text-sm font-medium transition">
+              <span>Full Privacy Policy</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="terms.html" data-i18n="priv_btn2" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 text-sm font-medium transition">
+              <span>Terms &amp; Conditions</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2x2 Zero-Data Trust Matrix -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 space-y-1.5">
+            <i data-lucide="user-x" class="w-5 h-5 text-mint"></i>
+            <div class="font-display font-bold text-white text-sm">No Accounts</div>
+            <div class="text-xs text-zinc-400">Open the app and start immediately.</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 space-y-1.5">
+            <i data-lucide="server-off" class="w-5 h-5 text-mint"></i>
+            <div class="font-display font-bold text-white text-sm">No Servers</div>
+            <div class="text-xs text-zinc-400">Settings never leave your phone.</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 space-y-1.5">
+            <i data-lucide="eye-off" class="w-5 h-5 text-mint"></i>
+            <div class="font-display font-bold text-white text-sm">Zero Screen Reading</div>
+            <div class="text-xs text-zinc-400">Messages &amp; passwords stay untouched.</div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-4 space-y-1.5">
+            <i data-lucide="ban" class="w-5 h-5 text-mint"></i>
+            <div class="font-display font-bold text-white text-sm">Zero Ads</div>
+            <div class="text-xs text-zinc-400">No ad networks or data brokers.</div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="grid-3">
-        <div class="step-box">
-          <span class="step-num">01 &bull; SELECT</span>
-          <h3>Choose Your Triggers</h3>
-          <p>Pick distracting apps from a fast, lightweight app list where you tend to lose track of time.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">02 &bull; SETTLE</span>
-          <h3>10-Minute Mist Curve</h3>
-          <p>A soft white mist builds gradually over 10 minutes up to 70% opacity, pausing automatically when your screen locks.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">03 &bull; STEP AWAY</span>
-          <h3>One-Tap Freedom</h3>
-          <p>As contrast fades, scrolling loses its pull—and you can toggle the filter off or back on anytime.</p>
-        </div>
+    <!-- FAQ ACCORDION -->
+    <section id="faq" class="reveal max-w-3xl mx-auto space-y-6">
+      <div class="text-center space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-widest text-mint">FAQ</span>
+        <h2 data-i18n="faq_title" class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Common Questions</h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="group glass-card rounded-2xl p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-display font-semibold text-white text-base list-none">
+            <span data-i18n="q1">Does Collapse completely block me from using my apps?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-mint transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p data-i18n="a1" class="mt-3 text-sm text-zinc-300/90 leading-relaxed">
+            No. Collapse caps the white mist overlay at 70% opacity after 10 minutes. You can still see enough to finish replying to an urgent message, and you can switch the filter off anytime with a single tap on the main screen.
+          </p>
+        </details>
+
+        <details class="group glass-card rounded-2xl p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-display font-semibold text-white text-base list-none">
+            <span data-i18n="q2">Can Collapse read what I type or watch inside other apps?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-mint transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p data-i18n="a2" class="mt-3 text-sm text-zinc-300/90 leading-relaxed">
+            Never. The Accessibility permission is configured strictly to check which app package is currently in the foreground. Collapse does not inspect screen content, keystrokes, passwords, or notifications, and sends zero usage data off your device.
+          </p>
+        </details>
+
+        <details class="group glass-card rounded-2xl p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-display font-semibold text-white text-base list-none">
+            <span data-i18n="q3">What happens if I lock my phone before the 10 minutes end?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-mint transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p data-i18n="a3" class="mt-3 text-sm text-zinc-300/90 leading-relaxed">
+            The timer pauses immediately whenever your screen locks or turns off, ensuring the filter progresses only during active screen time and uses virtually zero battery in standby.
+          </p>
+        </details>
+
+        <details class="group glass-card rounded-2xl p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-display font-semibold text-white text-base list-none">
+            <span data-i18n="q4">Why do I occasionally see a reminder every 2 days?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-mint transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p data-i18n="a4" class="mt-3 text-sm text-zinc-300/90 leading-relaxed">
+            If you turn off the main filter switch, leave your protected app list empty, or revoke a required Android permission, Collapse schedules a quiet on-device notification every 2 days so you don't accidentally leave protection paused indefinitely.
+          </p>
+        </details>
       </div>
     </section>
 
-    <section class="card" id="features">
-      <h2>Designed for Real-World Habits</h2>
-      <div class="grid-2">
-        <div class="step-box">
-          <span class="step-num">CONTROL</span>
-          <h3>Instant On/Off Toggle</h3>
-          <p>Need uninterrupted access for navigation, work, or messages? Disable or re-enable the filter anytime with a single tap on the main screen.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">PRECISION</span>
-          <h3>Pauses When Screen Locks</h3>
-          <p>Locking your phone stops the session counter immediately—so the mist only progresses while you are actively looking at a selected app.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">GENTLE NUDGES</span>
-          <h3>2-Day Inactivity Check</h3>
-          <p>If protection is left switched off, no apps are selected, or permissions are disabled, Collapse sends a quiet local reminder every 2 days so you never forget it is paused.</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">GLOBAL</span>
-          <h3>Built in 6 Languages</h3>
-          <p>Clean, native interface available in six languages with a quick built-in onboarding preview:</p>
-          <div class="lang-pills">
-            <span class="lang-pill">English</span>
-            <span class="lang-pill">Português</span>
-            <span class="lang-pill">Deutsch</span>
-            <span class="lang-pill">Italiano</span>
-            <span class="lang-pill">Español</span>
-            <span class="lang-pill">Français</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card" id="dopamine">
-      <h2>Understanding Dopamine &amp; Endless Feeds</h2>
-      <p>
-        Modern social feeds are engineered around <strong>variable rewards</strong>—the same psychological mechanism behind slot machines. Every swipe promises a novel video, message, or headline, keeping your brain in a loop of anticipatory dopamine.
-      </p>
-      <ul class="dopamine-list">
-        <li>
-          <strong>Why willpower fails mid-scroll:</strong> High-contrast visuals, autoplay motion, and infinite feeds suppress your natural stopping cues, keeping you in autopilot long after you stopped enjoying what you are watching.
-        </li>
-        <li>
-          <strong>Sensory de-escalation over restriction:</strong> By slowly softening screen clarity to 70% instead of forcing the app closed, Collapse removes the visual reward without triggering reactance or stress.
-        </li>
-        <li>
-          <strong>Healthy digital habits:</strong> Pair Collapse with phone-free mornings, muted non-human notifications, and keeping your device out of reach during deep work or before sleep.
-        </li>
-      </ul>
-    </section>
-
-    <section class="card" id="privacy">
-      <h2>Strict On-Device Privacy</h2>
-      <p>
-        Digital wellbeing tools should never monetize your attention or harvest your behavior. Collapse runs <strong>100% locally on your Android device</strong> with zero accounts, zero external servers, and zero tracking.
-      </p>
-      <p>
-        Android's <code>AccessibilityService</code> is used strictly in real time on your phone to detect when a selected app enters the foreground so the 10-minute visual mist timer can run. Collapse never reads screen text, keystrokes, passwords, or messages.
-      </p>
-      <div class="legal-actions">
-        <a class="btn btn-ghost" href="privacy.html">Read Privacy Policy</a>
-        <a class="btn btn-ghost" href="terms.html">Read Terms &amp; Conditions</a>
-      </div>
-    </section>
-
-    <footer>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-        <a href="mailto:collapse.app@outlook.pt">collapse.app@outlook.pt</a>
-      </div>
-      <div>Collapse &bull; Built for Intentional Screen Time</div>
-    </footer>
   </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-black/30 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-zinc-400">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display font-bold text-white text-base">Collapse</span>
+        <span>&bull;</span>
+        <span>100% Local-First Digital Wellbeing</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="privacy.html" class="hover:text-mint transition">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-mint transition">Terms &amp; Conditions</a>
+        <a href="mailto:collapse.app@outlook.pt" class="text-mint hover:underline">collapse.app@outlook.pt</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Logic: Simulator + Bilingual Switcher + Scroll Reveal -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // 1. Interactive Mist Simulator
+    const slider = document.getElementById('simSlider');
+    const mistLayer = document.getElementById('mistLayer');
+    const mistCallout = document.getElementById('mistCallout');
+    const simMinLabel = document.getElementById('simMinLabel');
+    const simOpacityLabel = document.getElementById('simOpacityLabel');
+    const phoneTimerPill = document.getElementById('phoneTimerPill');
+    const btnAutoPlay = document.getElementById('btnAutoPlay');
+    const autoPlayText = document.getElementById('autoPlayText');
+    const btnLockScreen = document.getElementById('btnLockScreen');
+    const screenLockLayer = document.getElementById('screenLockLayer');
+    const btnMasterToggle = document.getElementById('btnMasterToggle');
+    const masterToggleText = document.getElementById('masterToggleText');
+    const simStatusBadge = document.getElementById('simStatusBadge');
+    const feedStream = document.getElementById('feedStream');
+
+    let isPlaying = false;
+    let isLocked = false;
+    let isFilterEnabled = true;
+    let demoInterval = null;
+
+    function formatTime(minutesFloat) {
+      const totalSeconds = Math.round(minutesFloat * 60);
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function updateSimulator(val) {
+      const progress = Number(val) / 100; // 0 to 1
+      const minutes = progress * 10;
+      const opacityPercent = isFilterEnabled ? Math.round(progress * 70) : 0;
+      const alpha = (opacityPercent / 100).toFixed(2);
+      const blurPx = isFilterEnabled ? (progress * 5).toFixed(1) : 0;
+
+      simMinLabel.textContent = minutes.toFixed(1);
+      simOpacityLabel.textContent = `${opacityPercent}%`;
+      phoneTimerPill.textContent = `${formatTime(minutes)} / 10:00`;
+
+      mistLayer.style.backgroundColor = `rgba(255, 255, 255, ${alpha})`;
+      mistLayer.style.backdropFilter = `blur(${blurPx}px)`;
+      mistLayer.style.webkitBackdropFilter = `blur(${blurPx}px)`;
+
+      if (isFilterEnabled && opacityPercent >= 55) {
+        mistCallout.style.opacity = '1';
+      } else {
+        mistCallout.style.opacity = '0';
+      }
+    }
+
+    slider.addEventListener('input', (e) => {
+      if (isPlaying) stopAutoPlay();
+      updateSimulator(e.target.value);
+    });
+
+    function startAutoPlay() {
+      if (isLocked) toggleLock();
+      isPlaying = true;
+      autoPlayText.textContent = 'Pause';
+      if (Number(slider.value) >= 100) slider.value = 0;
+
+      demoInterval = setInterval(() => {
+        if (isLocked || !isFilterEnabled) return;
+        let next = Number(slider.value) + 1.5;
+        if (next > 100) {
+          next = 100;
+          updateSimulator(next);
+          stopAutoPlay();
+          return;
+        }
+        slider.value = next;
+        updateSimulator(next);
+      }, 60);
+    }
+
+    function stopAutoPlay() {
+      isPlaying = false;
+      autoPlayText.textContent = 'Demo';
+      clearInterval(demoInterval);
+    }
+
+    btnAutoPlay.addEventListener('click', () => {
+      if (isPlaying) stopAutoPlay();
+      else startAutoPlay();
+    });
+
+    function toggleLock() {
+      isLocked = !isLocked;
+      if (isLocked) {
+        stopAutoPlay();
+        screenLockLayer.classList.remove('hidden');
+        feedStream.classList.add('paused');
+        simStatusBadge.textContent = 'Paused (Locked)';
+        simStatusBadge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25';
+      } else {
+        screenLockLayer.classList.add('hidden');
+        feedStream.classList.remove('paused');
+        updateStatusBadge();
+      }
+    }
+
+    function updateStatusBadge() {
+      if (isLocked) return;
+      if (isFilterEnabled) {
+        simStatusBadge.textContent = 'Active';
+        simStatusBadge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-mint/15 text-mint border border-mint/25';
+      } else {
+        simStatusBadge.textContent = 'Off';
+        simStatusBadge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-700/40 text-zinc-400 border border-white/10';
+      }
+    }
+
+    btnLockScreen.addEventListener('click', toggleLock);
+
+    btnMasterToggle.addEventListener('click', () => {
+      isFilterEnabled = !isFilterEnabled;
+      masterToggleText.textContent = isFilterEnabled ? 'Filter On' : 'Filter Off';
+      updateStatusBadge();
+      updateSimulator(slider.value);
+    });
+
+    // 2. Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Bilingual EN / PT Switcher
+    const translations = {
+      en: {
+        nav_how: "How It Works",
+        nav_features: "Features",
+        nav_dopamine: "Dopamine",
+        nav_privacy: "Privacy",
+        nav_faq: "FAQ",
+        hero_badge: "100% Local-First • Zero Ads • Android",
+        hero_title: 'Calm the noise.<br /><span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-mint">Reclaim your attention.</span>',
+        hero_desc: 'Harsh app blockers trigger frustration and force you to tap <em>"Ignore Limit"</em>. Collapse uses gradual sensory de-escalation: over <strong>10 minutes</strong>, a soft white mist rises up to <strong>70% opacity</strong>, gently removing the pull of endless feeds without locking you out.',
+        hero_cta_primary: "Explore Features",
+        hero_cta_secondary: "Why Visual Friction Works",
+        stat_curve: "Gradual mist curve",
+        stat_opacity: "Soft visual veil",
+        stat_data: "Sent to servers",
+        sim_label: "Interactive Preview",
+        sim_elapsed: "Active session time",
+        feat_kicker: "Engineered for Real Habits",
+        feat_title: "Gentle friction that respects your autonomy",
+        feat_sub: "Every detail in Collapse is designed to keep your device fast, predictable, and completely under your command.",
+        b1_title: "10-Minute Progressive Mist (Up to 70%)",
+        b1_desc: "Instead of slamming a wall in front of you, Collapse gradually builds a clean white mist over 10 minutes of active scrolling until reaching 70% opacity—softening bright colors while keeping your screen usable if you genuinely need it.",
+        b2_title: "One-Tap On/Off",
+        b2_desc: "Disable or re-enable the filter anytime with a single button on the main screen—no guilt trips, no countdown puzzles.",
+        b2_tag: "Always in your control",
+        b3_title: "Pauses When Locked",
+        b3_desc: "Locking your screen pauses the counter immediately. The mist only grows while you are actively looking at a selected app.",
+        b3_tag: "Zero idle battery drain",
+        b4_title: "2-Day Quiet Check",
+        b4_desc: "Forgot you turned Collapse off, selected zero apps, or disabled permissions? A local reminder nudges you once every 2 days.",
+        b4_tag: "100% local notification",
+        b5_title: "Fast & Multilingual",
+        b5_desc: "Optimized lightweight app icons load your app list in milliseconds, with a built-in onboarding preview in 6 languages.",
+        dop_kicker: "Behavioral Design",
+        dop_title: "Why sensory de-escalation beats willpower",
+        dop_intro: "Endless feeds exploit <strong>variable reward loops</strong>—the same mechanism behind slot machines. Every swipe promises a novel video or headline, keeping your brain flooded with anticipatory dopamine and erasing natural stopping cues.",
+        dop1_title: "Hyper-Stimulating Feeds",
+        dop1_desc: "High-contrast colors, autoplay motion, and infinite scroll keep your visual cortex locked in autopilot long after enjoyment fades.",
+        dop2_title: "Why Hard Locks Fail",
+        dop2_desc: "Sudden lockouts trigger psychological reactance. Most users reflexively bypass strict timers within days and uninstall the blocker.",
+        dop3_title: "Gradual Visual Calm",
+        dop3_desc: "Softening contrast up to 70% gently lowers dopamine stimulation, letting you put your phone down voluntarily with zero stress.",
+        priv_kicker: "Privacy Architecture",
+        priv_title: "Your attention is not a product.",
+        priv_p1: "Collapse runs <strong>100% locally on your Android device</strong>. There are no user accounts, no cloud databases, and no analytics tracking which apps you open or how long you use them.",
+        priv_p2: 'Android's <code class="text-mint bg-mint/10 px-1.5 py-0.5 rounded text-xs">AccessibilityService</code> is used strictly in real time on-device to detect when a selected app enters the foreground so the 10-minute mist timer can run. Collapse never reads screen text, keystrokes, passwords, or messages.',
+        priv_btn1: "Full Privacy Policy",
+        priv_btn2: "Terms & Conditions",
+        faq_title: "Common Questions",
+        q1: "Does Collapse completely block me from using my apps?",
+        a1: "No. Collapse caps the white mist overlay at 70% opacity after 10 minutes. You can still see enough to finish replying to an urgent message, and you can switch the filter off anytime with a single tap on the main screen.",
+        q2: "Can Collapse read what I type or watch inside other apps?",
+        a2: "Never. The Accessibility permission is configured strictly to check which app package is currently in the foreground. Collapse does not inspect screen content, keystrokes, passwords, or notifications, and sends zero usage data off your device.",
+        q3: "What happens if I lock my phone before the 10 minutes end?",
+        a3: "The timer pauses immediately whenever your screen locks or turns off, ensuring the filter progresses only during active screen time and uses virtually zero battery in standby.",
+        q4: "Why do I occasionally see a reminder every 2 days?",
+        a4: "If you turn off the main filter switch, leave your protected app list empty, or revoke a required Android permission, Collapse schedules a quiet on-device notification every 2 days so you don't accidentally leave protection paused indefinitely."
+      },
+      pt: {
+        nav_how: "Como Funciona",
+        nav_features: "Funcionalidades",
+        nav_dopamine: "Dopamina",
+        nav_privacy: "Privacidade",
+        nav_faq: "Perguntas",
+        hero_badge: "100% Local • Zero Anúncios • Android",
+        hero_title: 'Acalma o ruído.<br /><span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-mint">Recupera a tua atenção.</span>',
+        hero_desc: 'Os bloqueadores rígidos geram frustração e levam-te a carregar em <em>"Ignorar limite"</em>. A Collapse usa descompressão sensorial gradual: ao longo de <strong>10 minutos</strong>, uma névoa branca sobe até <strong>70% de opacidade</strong>, quebrando o impulso do scroll sem nunca te bloquear o telemóvel.',
+        hero_cta_primary: "Ver Funcionalidades",
+        hero_cta_secondary: "Porque Funciona",
+        stat_curve: "Curva progressiva",
+        stat_opacity: "Véu visual suave",
+        stat_data: "Enviados para servidores",
+        sim_label: "Simulação Interativa",
+        sim_elapsed: "Tempo ativo na app",
+        feat_kicker: "Pensada para Hábitos Reais",
+        feat_title: "Fricção suave que respeita a tua autonomia",
+        feat_sub: "Cada detalhe da Collapse foi desenhado para manter o telemóvel rápido, previsível e totalmente sob o teu controlo.",
+        b1_title: "Névoa Progressiva de 10 Minutos (Até 70%)",
+        b1_desc: "Em vez de fechar a aplicação à força, a Collapse cria gradualmente uma névoa branca ao longo de 10 minutos de utilização ativa até atingir 70% de opacidade—suavizando as cores sem impedir o uso caso precises mesmo do ecrã.",
+        b2_title: "Ligar e Desligar num Toque",
+        b2_desc: "Desativa ou reativa o filtro a qualquer altura num único botão no ecrã principal—sem bloqueios nem puzzles frustrantes.",
+        b2_tag: "Sempre sob o teu controlo",
+        b3_title: "Pausa ao Bloquear o Ecrã",
+        b3_desc: "Bloquear o telemóvel para o contador de imediato. A névoa só avança enquanto estiveres realmente a olhar para uma app selecionada.",
+        b3_tag: "Zero gasto de bateria em repouso",
+        b4_title: "Aviso Discreto a Cada 2 Dias",
+        b4_desc: "Desligaste o botão principal, não selecionaste apps ou desativaste permissões? Uma notificação local avisa-te a cada 2 dias para não te esqueceres.",
+        b4_tag: "Notificação 100% local",
+        b5_title: "Rápida e em 6 Idiomas",
+        b5_desc: "Ícones leves otimizados carregam a lista de aplicações num instante, com demonstração inicial integrada em 6 idiomas.",
+        dop_kicker: "Ciência Comportamental",
+        dop_title: "Porque a calma visual vence a força de vontade",
+        dop_intro: "Os feeds infinitos exploram <strong>recompensas variáveis</strong>—o mesmo mecanismo das máquinas de casino. Cada deslize promete um vídeo ou notícia nova, mantendo o cérebro preso num ciclo de dopamina antecipatória.",
+        dop1_title: "Feeds Hiper-Estimulantes",
+        dop1_desc: "Cores saturadas, reprodução automática e scroll infinito mantêm o cérebro em piloto automático muito depois de deixares de aproveitar o conteúdo.",
+        dop2_title: "Porque os Bloqueios Falham",
+        dop2_desc: "Cortes abruptos geram reatância psicológica. A maioria das pessoas contorna limites rígidos em poucos dias e acaba por desinstalar a app.",
+        dop3_title: "Redução Sensorial Suave",
+        dop3_desc: "Reduzir o contraste até 70% baixa o estímulo de dopamina de forma natural, ajudando-te a pousar o telemóvel por iniciativa própria.",
+        priv_kicker: "Arquitetura de Privacidade",
+        priv_title: "A tua atenção não é um produto.",
+        priv_p1: "A Collapse corre <strong>100% localmente no teu dispositivo Android</strong>. Não existem contas, bases de dados na cloud nem rastreamento das aplicações que abres.",
+        priv_p2: 'A permissão <code class="text-mint bg-mint/10 px-1.5 py-0.5 rounded text-xs">AccessibilityService</code> do Android é usada estritamente em tempo real no telemóvel para detetar quando uma app selecionada está em primeiro plano e correr o temporizador de 10 minutos. Nunca lê texto do ecrã, teclas, palavras-passe ou mensagens.',
+        priv_btn1: "Política de Privacidade",
+        priv_btn2: "Termos e Condições",
+        faq_title: "Perguntas Frequentes",
+        q1: "A Collapse bloqueia completamente o acesso às minhas aplicações?",
+        a1: "Não. A névoa branca estabiliza no máximo de 70% de opacidade após 10 minutos. Continuas a ver o suficiente para terminar uma mensagem urgente e podes desligar o filtro a qualquer momento com um toque no ecrã principal.",
+        q2: "A Collapse consegue ler o que escrevo ou vejo noutras apps?",
+        a2: "Nunca. A permissão de Acessibilidade verifica apenas qual é o pacote da aplicação ativa em primeiro plano. Não lê conteúdos do ecrã, teclas, passwords nem notificações, e não envia nenhum dado para fora do telemóvel.",
+        q3: "O que acontece se bloquear o telemóvel antes dos 10 minutos?",
+        a3: "O contador para de imediato assim que o ecrã bloqueia ou se desliga, garantindo que o filtro só avança durante utilização real.",
+        q4: "Porque recebo um aviso a cada 2 dias se desligar o serviço?",
+        a4: "Caso desligues o botão principal, deixes a lista de apps vazia ou retires uma permissão necessária, a Collapse agenda uma notificação local a cada 2 dias para não deixares a proteção desligada sem dares conta."
+      }
+    };
+
+    let currentLang = 'en';
+    const langToggleBtn = document.getElementById('langToggle');
+
+    langToggleBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'pt' : 'en';
+      document.documentElement.lang = currentLang;
+      const dict = translations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    });
+  </script>
 </body>
 </html>
