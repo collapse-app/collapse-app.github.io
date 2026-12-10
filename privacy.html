@@ -52,6 +52,11 @@
       margin-bottom: 6px;
     }
 
+    .brand a {
+      color: inherit;
+      border-bottom: none;
+    }
+
     .subtitle {
       font-size: 1.15rem;
       font-weight: 500;
@@ -111,6 +116,15 @@
       font-weight: 600;
     }
 
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      color: var(--accent);
+      background: rgba(126, 205, 183, 0.10);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
     .highlight {
       background: var(--highlight-bg);
       border: 1px solid var(--highlight-border);
@@ -142,6 +156,14 @@
       color: var(--text-muted);
     }
 
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 600px) {
       body {
         padding: 24px 12px 48px;
@@ -156,14 +178,14 @@
 <body>
   <main class="container">
     <header>
-      <div class="brand">Collapse</div>
+      <div class="brand"><a href="index.html">Collapse</a></div>
       <div class="subtitle">Privacy Policy</div>
-      <div class="updated">Last updated: November 25, 2026</div>
+      <div class="updated">Last updated: December 10, 2026</div>
     </header>
 
     <section class="card">
       <p>
-        <strong>Collapse</strong> ("App"), operated by <strong>Nuno Carvalho</strong>, is built on a strict local-first privacy architecture. We believe digital wellbeing tools should help you regain focus without tracking your habits or collecting your personal data. Please also review our <a href="terms.html">Terms &amp; Conditions</a>.
+        <strong>Collapse</strong> ("App"), operated by <strong>Nuno Carvalho</strong>, is built on a strict local-first privacy architecture. We believe digital wellbeing tools should help you regain focus without tracking your habits or collecting your personal data. Please also review our <a href="terms.html">Terms &amp; Conditions</a> or visit the <a href="index.html">Collapse Home Page</a>.
       </p>
     </section>
 
@@ -174,25 +196,31 @@
       </p>
       <ul>
         <li>We do <strong>not</strong> collect your name, email address, phone number, or location.</li>
-        <li>We do <strong>not</strong> transmit your screen time statistics, timer settings, or list of selected apps to any external server.</li>
+        <li>We do <strong>not</strong> transmit your screen time statistics, filter toggle states, timer settings, or list of selected apps to any external server.</li>
         <li>We do <strong>not</strong> sell, rent, or share any user data with advertisers or third-party data brokers.</li>
       </ul>
     </section>
 
     <section class="card">
-      <h2>2. How Android System Permissions Are Used</h2>
+      <h2>2. How Android System Permissions &amp; Device States Are Used</h2>
       <p>
-        To apply a progressive visual filter over apps you choose to limit, Collapse requires specific Android permissions. These permissions are used strictly on-device:
+        To apply a progressive 10-minute visual filter over apps you choose to limit, Collapse requires specific Android permissions and device state checks. All of these operate strictly on-device:
       </p>
       <ul>
         <li>
-          <strong>Accessibility Service (<code>AccessibilityService</code>):</strong> Used solely to detect in real time which app package is currently active in the foreground so Collapse can start, pause, or reset the visual filter timer for the apps you explicitly selected.
+          <strong>Accessibility Service (<code>AccessibilityService</code>):</strong> Used solely in real time to detect which app package is currently active in the foreground so Collapse can start, pause, or reset the 10-minute visual filter timer for the apps you explicitly selected.
         </li>
         <li>
-          <strong>Display Over Other Apps (Screen Overlay):</strong> Used solely to draw the progressive translucent white mist overlay on top of restricted applications.
+          <strong>Display Over Other Apps (Screen Overlay):</strong> Used solely to draw the progressive translucent white mist overlay (up to 70% maximum opacity) on top of restricted applications when the filter toggle is active.
         </li>
         <li>
-          <strong>Installed Applications List:</strong> Used locally within the App so you can view and choose which installed apps to include in your protected list. This list never leaves your device.
+          <strong>Screen Lock State Detection:</strong> Used locally in real time to automatically pause the active session timer whenever your device screen is locked or turned off, ensuring the filter progresses only during active usage.
+        </li>
+        <li>
+          <strong>Installed Applications List &amp; Lightweight Icons:</strong> Used locally within the App so you can quickly view lightweight app icons and choose which installed apps to include in your protected list. Neither the list nor cached icon graphics ever leave your device.
+        </li>
+        <li>
+          <strong>Local Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used solely to schedule an optional, on-device reminder every 2 days if protection is inactive (when the master filter button is turned off, no apps are selected, or required permissions are disabled). These notifications are scheduled and triggered 100% locally on your phone without external push servers or device tokens.
         </li>
       </ul>
       <div class="highlight">
@@ -212,7 +240,7 @@
     <section class="card">
       <h2>4. Data Storage &amp; Deletion</h2>
       <p>
-        All preferences, timer durations, and app selections are stored exclusively in local storage on your device. Because we do not store your data on remote servers, you can permanently delete all App data at any time by clearing the App's storage in your Android Settings or by uninstalling Collapse.
+        All preferences, master toggle states, language choices, lightweight app icon caches, and app selections are stored exclusively in local storage on your device. Because we do not store your data on remote servers, you can permanently delete all App data at any time by clearing the App's storage in your Android Settings or by uninstalling Collapse.
       </p>
     </section>
 
@@ -229,12 +257,17 @@
         We may update this Privacy Policy from time to time as Collapse evolves, updating the "Last updated" date at the top of this page.
       </p>
       <p>
-        If you have any questions about this Privacy Policy or how Collapse handles permissions, please contact us at <a href="mailto:collapse.app@outlook.pt">coll.app@outlook.pt</a>.
+        If you have any questions about this Privacy Policy or how Collapse handles permissions, please contact us at <a href="mailto:collapse.app@outlook.pt">collapse.app@outlook.pt</a>.
       </p>
     </section>
 
     <footer>
-      Collapse &bull; 100% Local-First Digital Wellbeing
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="mailto:collapse.app@outlook.pt">Contact Support</a>
+      </div>
+      <div>Collapse &bull; 100% Local-First Digital Wellbeing</div>
     </footer>
   </main>
 </body>
