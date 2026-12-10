@@ -52,6 +52,11 @@
       margin-bottom: 6px;
     }
 
+    .brand a {
+      color: inherit;
+      border-bottom: none;
+    }
+
     .subtitle {
       font-size: 1.15rem;
       font-weight: 500;
@@ -111,6 +116,15 @@
       font-weight: 600;
     }
 
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      color: var(--accent);
+      background: rgba(126, 205, 183, 0.10);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
     .highlight {
       background: var(--highlight-bg);
       border: 1px solid var(--highlight-border);
@@ -142,6 +156,14 @@
       color: var(--text-muted);
     }
 
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 600px) {
       body {
         padding: 24px 12px 48px;
@@ -156,21 +178,21 @@
 <body>
   <main class="container">
     <header>
-      <div class="brand">Collapse</div>
+      <div class="brand"><a href="index.html">Collapse</a></div>
       <div class="subtitle">Terms &amp; Conditions</div>
-      <div class="updated">Last updated: November 25, 2026</div>
+      <div class="updated">Last updated: December 10, 2026</div>
     </header>
 
     <section class="card">
       <p>
-        By downloading, installing, or using the <strong>Collapse</strong> mobile application ("App"), you agree to be bound by these Terms &amp; Conditions ("Terms"). If you do not agree with these Terms, please do not use the App. For details on how your privacy is protected, please read our <a href="privacy.html">Privacy Policy</a>.
+        By downloading, installing, or using the <strong>Collapse</strong> mobile application ("App"), you agree to be bound by these Terms &amp; Conditions ("Terms"). If you do not agree with these Terms, please do not use the App. For details on how your privacy is protected, please read our <a href="privacy.html">Privacy Policy</a> or visit the <a href="index.html">Collapse Home Page</a>.
       </p>
     </section>
 
     <section class="card">
       <h2>1. Purpose of the App</h2>
       <p>
-        Collapse is a digital wellbeing and self-regulation tool designed to help you reduce excessive screen time by applying a progressive visual filter (a translucent white mist) over applications you choose to limit.
+        Collapse is a digital wellbeing and self-regulation tool designed to help you reduce excessive screen time by applying a progressive visual filter — a translucent white mist that gradually builds over <strong>10 minutes</strong> up to a maximum of <strong>70% opacity</strong> — over applications you choose to limit, automatically pausing whenever your screen is locked.
       </p>
       <p>
         Collapse is a productivity and habit-building utility; it does not provide medical, psychological, or clinical advice, diagnosis, or treatment.
@@ -178,14 +200,14 @@
     </section>
 
     <section class="card">
-      <h2>2. Permissions &amp; User Responsibility</h2>
+      <h2>2. Permissions, Reminders &amp; User Responsibility</h2>
       <p>
-        To operate properly, Collapse requires you to explicitly grant Android system permissions, specifically the Accessibility Service (<code>AccessibilityService</code>) and Display Over Other Apps (Screen Overlay).
+        To operate properly, Collapse requires you to explicitly grant Android system permissions, specifically the Accessibility Service (<code>AccessibilityService</code>) and Display Over Other Apps (Screen Overlay), as well as optional Notifications for local inactivity reminders every 2 days when protection is turned off, unconfigured, or missing permissions.
       </p>
       <ul>
-        <li>You are solely responsible for choosing which applications are monitored and restricted by Collapse.</li>
+        <li>You are solely responsible for choosing which applications are monitored and regulated by Collapse.</li>
         <li>You agree not to apply restrictions to essential system, phone, or emergency communication applications.</li>
-        <li>You remain in full control at all times and may pause the filter, remove apps from your protected list, or revoke system permissions in your Android Settings whenever you wish.</li>
+        <li>You remain in full control at all times and may switch the filter on or off instantly via the main toggle button inside the App, adjust your protected app list, disable reminders, or revoke system permissions in your Android Settings whenever you wish.</li>
       </ul>
     </section>
 
@@ -202,14 +224,14 @@
         Collapse is provided on an "as is" and "as available" basis. Because Android devices vary across manufacturers and operating system versions:
       </p>
       <ul>
-        <li>The visual rendering of the screen overlay may vary slightly depending on your device's screen resolution, refresh rate, and Android OS version.</li>
+        <li>The visual rendering of the screen overlay (up to 70% opacity) and background timer behavior may vary slightly depending on your device's screen resolution, refresh rate, battery management settings, and Android OS version.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>5. Intellectual Property</h2>
       <p>
-        All rights, title, and interest in and to Collapse — including its source code, architecture, user interface design, visual assets, and the <strong>Collapse</strong> name and branding — belong exclusively to <strong>Nuno Carvalho</strong>.
+        All rights, title, and interest in and to Collapse — including its source code, architecture, user interface design, built-in onboarding animations, visual assets, and the <strong>Collapse</strong> name and branding — belong exclusively to <strong>Nuno Carvalho</strong>.
       </p>
       <div class="highlight">
         <p>
@@ -239,7 +261,12 @@
     </section>
 
     <footer>
-      Collapse &bull; 100% Local-First Digital Wellbeing
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:collapse.app@outlook.pt">Contact Support</a>
+      </div>
+      <div>Collapse &bull; 100% Local-First Digital Wellbeing</div>
     </footer>
   </main>
 </body>
