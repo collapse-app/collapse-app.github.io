@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://collapse-app.github.io/sitemap.xml
