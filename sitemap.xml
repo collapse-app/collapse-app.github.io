@@ -6,6 +6,16 @@
   <url><loc>https://collapse-app.github.io/pt/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://collapse-app.github.io/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://collapse-app.github.io/pt/"/></url>
-  <url><loc>https://collapse-app.github.io/privacy.html</loc></url>
-  <url><loc>https://collapse-app.github.io/terms.html</loc></url>
+  <url><loc>https://collapse-app.github.io/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://collapse-app.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://collapse-app.github.io/pt/privacy.html"/></url>
+  <url><loc>https://collapse-app.github.io/pt/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://collapse-app.github.io/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://collapse-app.github.io/pt/privacy.html"/></url>
+  <url><loc>https://collapse-app.github.io/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://collapse-app.github.io/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://collapse-app.github.io/pt/terms.html"/></url>
+  <url><loc>https://collapse-app.github.io/pt/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://collapse-app.github.io/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://collapse-app.github.io/pt/terms.html"/></url>
 </urlset>

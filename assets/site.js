@@ -82,6 +82,23 @@
     reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
+
+  // Legal pages: highlight current section in the table of contents
+  var tocLinks = [].slice.call(document.querySelectorAll(".toc a"));
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    var byId = {};
+    tocLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var tocIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          tocLinks.forEach(function (a) { a.classList.remove("active"); });
+          var a = byId[e.target.id]; if (a) a.classList.add("active");
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll(".prose section[id]").forEach(function (s) { tocIO.observe(s); });
+  }
+
   var yr = document.querySelector("[data-year]");
   if (yr) yr.textContent = new Date().getFullYear();
 })();
