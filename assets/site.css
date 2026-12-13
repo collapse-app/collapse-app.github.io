@@ -302,7 +302,7 @@ main, .site-footer { position: relative; z-index: 2; }
 .no-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border-block: 1px solid var(--line); margin-bottom: clamp(56px, 7vw, 96px); }
 .no-list div { background: var(--ink); padding: clamp(24px, 3vw, 40px) clamp(12px, 1.6vw, 24px) clamp(24px, 3vw, 40px) 0; }
 .no-list div + div { padding-left: clamp(20px, 2.4vw, 32px); }
-.no-list div:first-child b, .no-list div:nth-child(2) b { color: var(--accent); }
+
 .no-list b { display: block; font: 700 clamp(28px, 2.5vw, 40px)/.95 var(--display); letter-spacing: -0.045em; text-transform: uppercase; }
 .no-list span { color: var(--muted); font-size: 14px; display: block; margin-top: 10px; }
 .perm-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
@@ -364,6 +364,42 @@ main, .site-footer { position: relative; z-index: 2; }
 }
 .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
 
+
+/* ---------- Hero entrance + scroll cue ---------- */
+.rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.scroll-cue {
+  position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 40; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 18px; border-radius: 99px;
+  background: rgba(11,16,16,.78); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  color: var(--mist); text-decoration: none; font: 500 13px/1 var(--text); letter-spacing: .04em;
+  transition: opacity .35s ease, transform .35s ease; animation: cueIn .6s .9s both;
+}
+.scroll-cue i { width: 14px; height: 14px; position: relative; display: block; animation: cueBob 1.6s ease-in-out infinite; }
+.scroll-cue i::before { content: ""; position: absolute; left: 6px; top: 0; width: 2px; height: 12px; background: var(--accent); border-radius: 1px; }
+.scroll-cue i::after { content: ""; position: absolute; left: 2px; top: 5px; width: 8px; height: 8px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); }
+@keyframes cueBob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@keyframes cueIn { from { opacity: 0; } }
+.past .scroll-cue { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+
+@media (max-width: 980px) {
+  .nav { height: 64px; }
+  .hero { min-height: 0; align-items: flex-start; padding: 86px 0 56px; }
+  .hero-grid { gap: 44px; }
+  .hero h1 { margin: 18px 0 22px; }
+  .hero-actions { margin-top: 28px; }
+  .trust { margin-top: 22px; }
+  .hero-note { margin-top: 14px; }
+  .hero .phone { width: min(64vw, 270px); }
+}
+@media (max-width: 560px) {
+  .hero h1 { font-size: clamp(42px, 12.4vw, 64px); }
+  .scroll-cue { left: auto; right: 18px; transform: none; width: 50px; height: 50px; padding: 0; justify-content: center; }
+  .scroll-cue span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .past .scroll-cue { transform: translateY(12px); }
+  .lead { font-size: 17px; }
+}
+
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
@@ -373,7 +409,6 @@ main, .site-footer { position: relative; z-index: 2; }
 @media (max-width: 980px) {
   .nav-links { display: none; }
   .hero-grid, .pauses-grid, .faq-grid { grid-template-columns: 1fr; }
-  .hero { padding-top: 110px; }
   .hero .phone { width: min(72vw, 290px); }
   .how-grid { grid-template-columns: 1fr; gap: 0; }
   .how-phone-col { position: sticky; top: 84px; z-index: 3; height: 0; order: -1; } /* phone floats, steps scroll behind */
@@ -400,7 +435,6 @@ main, .site-footer { position: relative; z-index: 2; }
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .nav .btn { display: none; }
-  .hero h1 { font-size: clamp(46px, 14vw, 80px); }
   .how .phone { width: 100px; border-radius: 18px; padding: 4px; }
   .how .phone-screen { border-radius: 14px; }
   .step, .step:first-child { padding-right: 116px; min-height: 66vh; }
@@ -415,6 +449,7 @@ main, .site-footer { position: relative; z-index: 2; }
   .reveal { opacity: 1; transform: none; }
   .manifesto .w { opacity: 1; }
   .page-mist { display: none; }
+  .rise { animation: none; }
   .hero-mist { opacity: .55; }
   .hero-chips span:nth-child(2) { opacity: 1; }
   .band-track { width: auto; flex-wrap: wrap; }

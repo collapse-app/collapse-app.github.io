@@ -50,6 +50,7 @@
     var max = Math.max(1, doc.scrollHeight - window.innerHeight);
     doc.style.setProperty("--p", reduce ? 0 : Math.min(1, y / max).toFixed(4));
     if (header) header.classList.toggle("scrolled", y > 20);
+    doc.classList.toggle("past", y > 60);
 
     if (steps.length) {
       var mid = window.innerHeight * 0.55, idx = 0;
