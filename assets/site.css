@@ -90,8 +90,8 @@ main, .site-footer { position: relative; z-index: 2; }
 }
 .site-header.scrolled { background: rgba(11, 16, 16, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
-.brand { font: 700 18px/1 var(--display); letter-spacing: -0.02em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
-.brand-mark { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(to top, var(--mist) 0%, rgba(238,240,236,.35) 55%, rgba(238,240,236,0) 100%), var(--ink-3); border: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; text-decoration: none; }
+.brand img { height: 28px; width: auto; display: block; }
 .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .nav-links a { text-decoration: none; font-size: 14px; color: #c9cfcb; transition: color .2s; }
 .nav-links a:hover { color: var(--mist); }
@@ -355,11 +355,8 @@ main, .site-footer { position: relative; z-index: 2; }
 .footer-links a { text-decoration: none; color: #c9cfcb; font-size: 15px; }
 .footer-links a:hover { color: var(--mist); }
 .wordmark {
-  font: 700 calc((min(100vw, var(--max)) - 2 * var(--pad)) / 5.1)/.8 var(--display); letter-spacing: -0.065em; text-transform: uppercase;
-  margin: 64px 0 28px; white-space: nowrap;
-  background: linear-gradient(to top, rgba(238,240,236,.92), rgba(238,240,236,.06) 85%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  user-select: none;
+  display: block; width: 100%; height: auto; margin: 64px 0 28px; user-select: none; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, #000 15%, rgba(0,0,0,.12) 95%); mask-image: linear-gradient(to top, #000 15%, rgba(0,0,0,.12) 95%);
 }
 .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
 
