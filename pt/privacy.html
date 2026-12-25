@@ -37,7 +37,7 @@
 <main id="main">
   <section class="legal-hero">
     <div class="wrap">
-      <span class="kicker">Última atualização: 12 de dezembro de 2026</span>
+      <span class="kicker">Última atualização: 25 de dezembro de 2026</span>
       <h1 class="display">Política de Privacidade</h1>
       <p class="lead">A Collapse foi feita para não precisar dos teus dados. Esta página explica, em linguagem simples, o que a app faz no teu telemóvel, o que nunca faz, e as únicas situações em que recebo dados pessoais: quando decides contactar-me.</p>
       <p class="legal-scope">Aplica-se à Collapse para Android (com.smartine.collapse) e ao site collapse-app.github.io.</p>
@@ -78,7 +78,8 @@
 <ul>
 <li>a app que escolheste;</li>
 <li>as tuas definições e o idioma;</li>
-<li>o contador de utilização e o nível atual da névoa;</li>
+<li>o contador de utilização, o nível atual da névoa e o descanso que falta;</li>
+<li>quanto tempo passaste hoje na app que escolheste, pausas incluídas;</li>
 <li>se já usaste as pausas do dia;</li>
 <li>quando deve aparecer o próximo lembrete.</li>
 </ul>
@@ -86,9 +87,8 @@
 <p>Para poderes escolher uma app, a Collapse lê a lista das apps que têm ícone no ecrã inicial, mais a própria app do ecrã inicial. Não usa a permissão alargada de "consultar todas as apps", e a lista só é mostrada no teu telemóvel.</p></section>
 <section id="permissions"><h2><span class="sn">04</span>Permissões do Android e como são usadas</h2>
 <table class="ptable">
-<tr><th scope="row">Serviço de acessibilidade</th><td>Usado apenas para detetar que app está em primeiro plano, a partir do nome do pacote e da classe da janela que abre. Assim, a Collapse aplica a névoa só na app que escolheste e só conta o tempo enquanto a usas.<br><br>O serviço está configurado para que <strong>o Android não dê à Collapse acesso ao conteúdo de nenhuma janela</strong> (<code>canRetrieveWindowContent="false"</code>). Nunca lê, guarda nem transmite texto, teclas, palavras-passe, mensagens ou notificações, e não é usado para controlar o dispositivo nem para agir noutras apps.</td></tr>
-<tr><th scope="row">Sobrepor a outras apps</th><td>Usada apenas para desenhar a névoa translúcida por cima da app que escolheste.</td></tr>
-<tr><th scope="row">Notificações</th><td>Usadas apenas para um lembrete local, criado no teu telemóvel, quando a Collapse está desligada, não tem nenhuma app escolhida ou lhe falta uma permissão. Não há nenhum servidor envolvido.</td></tr>
+<tr><th scope="row">Serviço de acessibilidade</th><td>Usado apenas para duas coisas: detetar que app está em primeiro plano, a partir do nome do pacote e da classe da janela que abre, e <strong>desenhar a névoa translúcida</strong> por cima da app que escolheste, como camada de acessibilidade. Assim, a Collapse aplica a névoa só nessa app e só conta o tempo enquanto a usas.<br><br>O serviço está configurado para que <strong>o Android não dê à Collapse acesso ao conteúdo de nenhuma janela</strong> (<code>canRetrieveWindowContent="false"</code>). Nunca lê, guarda nem transmite texto, teclas, palavras-passe, mensagens ou notificações, e não é usado para controlar o dispositivo nem para agir noutras apps.</td></tr>
+<tr><th scope="row">Notificações</th><td>Usadas apenas para avisos locais, criados no teu telemóvel: um aviso sem som com o descanso que falta quando abres a app que escolheste, e um lembrete quando a Collapse está desligada, não tem nenhuma app escolhida ou lhe falta uma permissão. Não há nenhum servidor envolvido.</td></tr>
 <tr><th scope="row">Ecrã ligado/desligado e desbloqueio</th><td>A app ouve estes eventos do sistema para pôr o contador em pausa enquanto o telemóvel está bloqueado. Não guarda nada sobre eles além do próprio contador.</td></tr>
 <tr><th scope="row">Internet</th><td><strong>Não é pedida.</strong></td></tr>
 </table>
