@@ -37,7 +37,7 @@
 <main id="main">
   <section class="legal-hero">
     <div class="wrap">
-      <span class="kicker">Last updated: 12 December 2026</span>
+      <span class="kicker">Last updated: 25 December 2026</span>
       <h1 class="display">Privacy Policy</h1>
       <p class="lead">Collapse is built so that it doesn't need your data. This page explains, in plain language, what the app does on your phone, what it never does, and the only situations in which I receive any personal data: when you choose to contact me.</p>
       <p class="legal-scope">Applies to Collapse for Android (com.smartine.collapse) and to the website collapse-app.github.io.</p>
@@ -78,7 +78,8 @@
 <ul>
 <li>the app you selected;</li>
 <li>your settings and language;</li>
-<li>the usage counter and current mist level;</li>
+<li>the usage counter, current mist level and remaining rest time;</li>
+<li>how long you have spent today in the app you selected, pauses included;</li>
 <li>whether you have used today's pauses;</li>
 <li>when the next reminder is due.</li>
 </ul>
@@ -86,9 +87,8 @@
 <p>To let you choose an app, Collapse reads the list of apps that have an icon on your home screen, plus your home screen app itself. It does not use the broad "query all packages" permission, and the list is only shown on your phone.</p></section>
 <section id="permissions"><h2><span class="sn">04</span>Android permissions and how they are used</h2>
 <table class="ptable">
-<tr><th scope="row">Accessibility service</th><td>Used only to detect which app is in the foreground, from the package name and window class of the screen that opens. This lets Collapse apply the mist only to the app you selected and count time only while you use it.<br><br>The service is configured so that <strong>Android does not give Collapse access to the content of any window</strong> (<code>canRetrieveWindowContent="false"</code>). It never reads, stores or transmits text, keystrokes, passwords, messages or notifications, and it is not used to control your device or act in other apps.</td></tr>
-<tr><th scope="row">Display over other apps</th><td>Used only to draw the translucent mist on top of the app you selected.</td></tr>
-<tr><th scope="row">Notifications</th><td>Used only for a local reminder, created on your phone, when Collapse is switched off, has no app selected or is missing a permission. No server is involved.</td></tr>
+<tr><th scope="row">Accessibility service</th><td>Used only for two things: to detect which app is in the foreground, from the package name and window class of the screen that opens, and to <strong>draw the translucent mist</strong> on top of the app you selected, as an accessibility overlay. This lets Collapse apply the mist only to that app and count time only while you use it.<br><br>The service is configured so that <strong>Android does not give Collapse access to the content of any window</strong> (<code>canRetrieveWindowContent="false"</code>). It never reads, stores or transmits text, keystrokes, passwords, messages or notifications, and it is not used to control your device or act in other apps.</td></tr>
+<tr><th scope="row">Notifications</th><td>Used only for local notices, created on your phone: a silent notice showing how much rest time is left when you open the app you selected, and a reminder when Collapse is switched off, has no app selected or is missing a permission. No server is involved.</td></tr>
 <tr><th scope="row">Screen on/off and unlock</th><td>The app listens to these system events so the counter pauses while your phone is locked. Nothing about them is stored beyond the counter itself.</td></tr>
 <tr><th scope="row">Internet</th><td><strong>Not requested.</strong></td></tr>
 </table>
