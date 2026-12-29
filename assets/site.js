@@ -99,6 +99,51 @@
     document.querySelectorAll(".prose section[id]").forEach(function (s) { tocIO.observe(s); });
   }
 
+
+  // Hero calculator
+  [].slice.call(document.querySelectorAll("[data-calc]")).forEach(function (box) {
+    var r = box.querySelector("input[type=range]");
+    var oh = box.querySelector("[data-out-h]"), od = box.querySelector("[data-out-days]"), op = box.querySelector("[data-out-pct]");
+    var unit = box.getAttribute("data-unit-h") || "h";
+    function upd() {
+      var h = parseFloat(r.value);
+      oh.textContent = (document.documentElement.lang === "pt" ? String(h).replace(".", ",") : String(h)) + " " + unit;
+      od.textContent = Math.round(h * 365 / 24);
+      op.textContent = Math.round(h / 16 * 100) + "%";
+      r.style.setProperty("--fill", ((h - r.min) / (r.max - r.min) * 100) + "%");
+    }
+    r.addEventListener("input", upd); upd();
+  });
+
+
+  // Hero calculator v2: pick hours, then results appear and count up
+  [].slice.call(document.querySelectorAll("[data-calc2]")).forEach(function (box) {
+    var r = box.querySelector("input[type=range]");
+    var bars = [].slice.call(box.querySelectorAll(".c2-barset i"));
+    var oh = box.querySelector("[data-c2-h]"), od = box.querySelector("[data-c2-days]"), op = box.querySelector("[data-c2-pct]");
+    var cur = { d: 0, p: 0 }, raf = null;
+    function tween(toD, toP) {
+      if (raf) cancelAnimationFrame(raf);
+      var fromD = cur.d, fromP = cur.p, t0 = null, dur = reduce ? 0 : 650;
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
+        cur.d = fromD + (toD - fromD) * e; cur.p = fromP + (toP - fromP) * e;
+        od.textContent = Math.round(cur.d); op.textContent = Math.round(cur.p);
+        if (k < 1) raf = requestAnimationFrame(step);
+      }
+      raf = requestAnimationFrame(step);
+    }
+    function upd() {
+      var h = parseInt(r.value, 10);
+      oh.textContent = h;
+      bars.forEach(function (b, i) { b.classList.toggle("on", i < h); b.classList.toggle("top", i === h - 1); });
+      box.classList.toggle("on", h > 0);
+      tween(h > 0 ? h * 365 / 24 : 0, h > 0 ? h / 16 * 100 : 0);
+    }
+    r.addEventListener("input", upd);
+  });
+
   var yr = document.querySelector("[data-year]");
   if (yr) yr.textContent = new Date().getFullYear();
 })();
