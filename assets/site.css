@@ -760,3 +760,19 @@ main, .site-footer { position: relative; z-index: 2; }
   .stats > .stat, .stats > .stat + .stat, .mini-steps > li, .mini-steps > li + li { padding-left: 20px; padding-right: 20px; }
 }
 .no-list, .stats, .mini-steps { border-inline: 1px solid var(--line); }
+
+/* ---------- iPhone break screen (matches the app) ---------- */
+.brk-screen {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 0 12px 16px; color: #1d2120;
+  background: rgba(160,165,163,.7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  opacity: 0; animation: brkScreen 10s ease-in-out infinite;
+}
+.brk-icon { width: 38px; height: 38px; margin-top: auto; color: #232827; }
+.brk-screen b { margin-top: 8px; font: 700 15px/1.15 var(--display); letter-spacing: -0.02em; color: #151918; }
+.brk-screen p { margin: 6px 0 0; font-size: 8.5px; line-height: 1.35; color: #262c2b; }
+.brk-cont { margin-top: auto; width: 74%; padding: 8px 0; border-radius: 99px; background: #262b2a; color: #f1f2ef; font: 500 9.5px/1 var(--text); }
+.brk-leave { margin-top: 8px; font: 500 9px/1 var(--text); color: #232827; }
+@keyframes brkScreen { 0%, 22% { opacity: 0; } 28%, 48% { opacity: 1; } 54%, 74% { opacity: 0; } 80%, 94% { opacity: 1; } 100% { opacity: 0; } }
+.phone.iphone .island { z-index: 4; }
+@media (prefers-reduced-motion: reduce) { .brk-screen { opacity: 1; } }
